@@ -27,42 +27,42 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#0A0A0B]/80 backdrop-blur-xl border-b border-white/5 transition-all">
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-[#2a2a2a] transition-all">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <button
           onClick={() => handleNavClick("home")}
           className="flex items-center gap-3 group text-left focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-black font-bold shadow-[0_0_25px_rgba(14,165,233,0.35)] group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 bg-amber flex items-center justify-center text-black font-bold border border-amber-light/40 shadow-[0_0_24px_rgba(217,119,6,0.28)] group-hover:scale-105 transition-transform">
             <Scale className="w-5 h-5 text-black" />
           </div>
           <div>
-            <span className="font-sans font-semibold text-lg text-[#FAFAFA] tracking-[-0.03em] leading-tight block">
+            <span className="font-display font-bold text-lg text-[#f0ede8] tracking-tight leading-tight block">
               MetroVerify
             </span>
-            <span className="font-mono text-[10px] text-cyan-400 tracking-wider uppercase block">
-              Statutory Platform
+            <span className="font-mono text-[10px] text-amber-light tracking-[0.18em] uppercase block">
+              Act 2009 · Statutory
             </span>
           </div>
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 bg-[#111113] p-1.5 rounded-full border border-white/5">
+        <nav className="hidden lg:flex items-center gap-1 bg-[#111111] p-1 border border-[#2a2a2a]">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`relative px-4 py-2 rounded-full text-xs font-medium tracking-tight transition-colors ${
-                  isActive ? "text-[#FAFAFA]" : "text-zinc-400 hover:text-zinc-200"
+                className={`relative px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
+                  isActive ? "text-[#f8f5f0]" : "text-silver hover:text-ivory"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="desktopActiveTabPill"
-                    className="absolute inset-0 bg-white/10 border border-white/10 rounded-full"
+                    className="absolute inset-0 bg-[#1a1a1a] border border-amber/40"
                     transition={{ type: "spring", stiffness: 450, damping: 35 }}
                   />
                 )}
@@ -77,7 +77,7 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
           {onOpenGeoModal && (
             <button
               onClick={onOpenGeoModal}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-mono hover:bg-cyan-500/20 transition-all shadow-[0_0_15px_rgba(14,165,233,0.15)]"
+              className="flex items-center gap-2 px-4 py-2 bg-amber/10 border border-amber/40 text-amber-light text-xs font-mono uppercase tracking-wider hover:bg-amber/20 transition-all"
             >
               <Navigation className="w-3.5 h-3.5 animate-pulse" />
               <span>Geo Verify</span>
@@ -85,20 +85,20 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
           )}
 
           {currentUser ? (
-            <div className="flex items-center gap-2 pl-2 border-l border-white/10">
+            <div className="flex items-center gap-2 pl-2 border-l border-[#2a2a2a]">
               <button
                 onClick={() => handleNavClick("auth")}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300 font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#1a1a1a] border border-[#2a2a2a] text-xs text-ivory font-mono hover:border-amber/40 transition-colors"
               >
-                <User className="w-3.5 h-3.5 text-cyan-400" />
+                <User className="w-3.5 h-3.5 text-amber-light" />
                 <span className="truncate max-w-[100px]">{currentUser.username}</span>
-                <span className="text-[10px] text-zinc-500 uppercase">({currentUser.role})</span>
+                <span className="text-[10px] text-silver uppercase">({currentUser.role})</span>
               </button>
               {onLogout && (
                 <button
                   onClick={onLogout}
                   title="Sign out"
-                  className="p-2 rounded-full text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="p-2 text-silver hover:text-red-400 hover:bg-red-500/10 transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
@@ -107,9 +107,9 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
           ) : (
             <button
               onClick={() => handleNavClick("auth")}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-[#FAFAFA] hover:bg-white/10 transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-xs font-mono uppercase tracking-wider text-ivory hover:border-amber/50 transition-all"
             >
-              <User className="w-3.5 h-3.5 text-cyan-400" />
+              <User className="w-3.5 h-3.5 text-amber-light" />
               <span>Sign In</span>
             </button>
           )}
@@ -120,7 +120,7 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
           {onOpenGeoModal && (
             <button
               onClick={onOpenGeoModal}
-              className="p-2.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+              className="p-2.5 bg-amber/10 text-amber-light border border-amber/30"
               title="Geo Verify"
             >
               <Navigation className="w-4 h-4" />
@@ -128,7 +128,7 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
           )}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-2xl bg-[#111113] border border-white/10 text-zinc-300 hover:text-white"
+            className="p-2.5 bg-[#111111] border border-[#2a2a2a] text-ivory hover:border-amber/40"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -153,14 +153,14 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3 text-sm font-mono uppercase tracking-wider transition-colors ${
                       isActive
-                        ? "bg-cyan-500/10 border border-cyan-500/20 text-cyan-400"
-                        : "text-zinc-400 hover:text-white hover:bg-white/5"
+                        ? "bg-amber/10 border border-amber/30 text-amber-light"
+                        : "text-silver hover:text-ivory hover:bg-white/5"
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-cyan-400" />}
+                    {isActive && <span className="w-2 h-2 bg-amber-light" />}
                   </button>
                 );
               })}
@@ -191,12 +191,12 @@ export function NavbarV3({ activeTab, setActiveTab, onOpenGeoModal, currentUser,
                   )}
                 </div>
               ) : (
-                <button
-                  onClick={() => handleNavClick("auth")}
-                  className="w-full py-3 rounded-2xl bg-cyan-500 text-black font-semibold text-sm text-center shadow-[0_0_20px_rgba(14,165,233,0.3)]"
-                >
-                  Sign In to Dashboard
-                </button>
+                  <button
+                    onClick={() => handleNavClick("auth")}
+                    className="w-full py-3 bg-amber text-black font-mono font-semibold text-sm uppercase tracking-wider text-center"
+                  >
+                    Sign In to Dashboard
+                  </button>
               )}
             </div>
           </motion.div>
